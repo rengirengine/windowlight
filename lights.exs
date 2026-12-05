@@ -4,8 +4,14 @@ Code.require_file("lib/lights/png.ex", __DIR__)
 
 defmodule Lights do
   @moduledoc """
-  The blog's light switch shows a house at five times of day.
-  The stylesheet uses all five drawings in one strip.
+  Pixel art for the day/night switch on the blog: a house on a hill, drawn
+  at five times of day and stored as one horizontal strip of frames.
+
+      elixir lights.exs                    # prints the --icon-lights line for style.css
+      elixir lights.exs preview.png [8]    # writes an enlarged PNG of all frames
+
+  With no arguments the strip is printed as an SVG data URI, ready to replace
+  the `--icon-lights` declaration in the stylesheet.
   """
 
   def main([]), do: IO.puts("  --icon-lights: url(\"data:image/svg+xml,#{svg()}\");")
